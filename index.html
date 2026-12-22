@@ -60,7 +60,7 @@ input:focus{border-color:#fc4f00;box-shadow:0 0 0 4px #fc4f001f}
 <h1>Sign in to Phoenix</h1>
 <p class="sub">tiqmo design system <span class="pill">v0.0</span></p></div>
 <label for="p">Password</label>
-<div class="field"><input id="p" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" autofocus required>
+<div class="field"><input id="p" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus required>
 <button type="button" class="eye" id="t" aria-label="Show password" aria-pressed="false"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.2 3.1M6.6 6.6A16.6 16.6 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M2 2l20 20"/></svg></span></button></div>
 <button type="submit" class="go" id="go">Continue</button>
 <p class="err" id="e" role="alert"></p>
@@ -114,7 +114,7 @@ input:focus{border-color:#fc4f00;box-shadow:0 0 0 4px #fc4f001f}
     err.textContent = ''; go.disabled = true; go.textContent = 'Checking...';
     try {
       var data = new Uint8Array(await blob);
-      var key = await keyFromPassword(input.value, data.slice(0, 16));
+      var key = await keyFromPassword(input.value.trim(), data.slice(0, 16));
       await open(key);
       var raw = await crypto.subtle.exportKey('raw', key);
       localStorage.setItem(KEY, JSON.stringify({ k: b64(raw), exp: Date.now() + HOURS * 3600e3 }));
