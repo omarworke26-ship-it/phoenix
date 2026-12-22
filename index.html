@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/phoenix/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Phoenix - tiqmo design system</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+@font-face{font-family:Inter;src:url(assets/packages/phoenix_ds/assets/fonts/Inter.ttf)}
+*{box-sizing:border-box}
+#gate{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+ padding:24px;font-family:Inter,system-ui,sans-serif;color:#18181b;background:#f5f5f6;-webkit-font-smoothing:antialiased}
+#gate[hidden]{display:none}
+.card{width:min(400px,100%);background:#fff;border:1px solid #ececef;border-radius:24px;padding:40px 36px 36px;
+ box-shadow:0 1px 2px #0000000a,0 12px 32px #0000000a}
+.head{text-align:center;margin-bottom:32px}
+.logo{display:block;width:52px;height:52px;margin:0 auto 20px}
+h1{font-size:22px;font-weight:700;letter-spacing:-.5px;margin:0 0 6px}
+.sub{display:flex;align-items:center;justify-content:center;gap:8px;color:#71717a;font-size:14px;margin:0}
+.pill{font-size:11px;font-weight:600;color:#fc4f00;background:#fff1ea;border-radius:99px;padding:2px 8px}
+label{display:block;font-size:13px;font-weight:600;color:#3f3f46;margin-bottom:8px}
+.field{position:relative}
+input{width:100%;height:48px;border:1px solid #e4e4e7;border-radius:12px;background:#fff;padding:0 48px 0 14px;
+ font:inherit;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:#fc4f00;box-shadow:0 0 0 4px #fc4f001f}
+.eye{position:absolute;top:0;right:0;width:48px;height:48px;display:flex;align-items:center;justify-content:center;
+ border:0;background:none;color:#8a8a93;cursor:pointer;border-radius:12px}
+.eye:hover{color:#3f3f46}
+.eye:focus-visible{outline:2px solid #fc4f00;outline-offset:-6px}
+.eye svg{width:20px;height:20px;display:block}
+.eye .off,.eye[aria-pressed=true] .on{display:none}
+.eye[aria-pressed=true] .off{display:block}
+.go{width:100%;height:48px;margin-top:16px;border:0;border-radius:12px;background:#fc4f00;color:#fff;
+ font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s}
+.go:hover{background:#e84800}
+.go:disabled{opacity:.6;cursor:progress}
+.err{color:#c9372c;font-size:13px;margin:12px 0 0;text-align:center;min-height:0}
+.err:empty{display:none}
+.foot{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#8a8a93;margin:0}
+.foot svg{width:14px;height:14px}
+</style>
+</head>
+<body>
+<div id="gate">
+<form class="card" id="f" autocomplete="on">
+<div class="head"><svg class="logo" aria-label="tiqmo" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1162_12395)">
+<path d="M40.2596 37.1852C40.2596 38.2193 39.8458 39.1969 39.0914 39.9321C36.5036 42.4528 33.1126 43.8343 29.5513 43.8343C21.869 43.8343 15.6225 37.3791 15.6225 29.4536V28.371C15.6225 26.2301 17.4235 24.485 19.6381 24.485C21.8528 24.485 23.6537 26.2301 23.6537 28.371V29.4536C23.6537 33.0972 26.2983 36.0622 29.5594 36.0622C30.971 36.0622 32.342 35.4886 33.4209 34.4384C34.1753 33.7032 35.1813 33.2992 36.2521 33.2992C37.3229 33.2992 38.3288 33.7032 39.0833 34.4303C39.8458 35.1655 40.2596 36.135 40.2677 37.1772M23.6456 19.1932V8.04416C23.6456 5.90321 21.8447 4.15814 19.63 4.15814C17.4153 4.15814 15.6144 5.90321 15.6144 8.04416V15.3072H9.74111C7.52645 15.3072 5.72552 17.0523 5.72552 19.1932C5.72552 21.3342 7.52645 23.0792 9.74111 23.0792H19.63C21.8447 23.0792 23.6456 21.3342 23.6456 19.1932ZM42.5634 37.1852C42.5634 38.8172 41.9145 40.3603 40.722 41.5156C37.6961 44.4564 33.7292 46.0802 29.5432 46.0802C20.5954 46.0802 13.3105 38.6233 13.3105 29.4617V25.3091H9.74111C6.26093 25.3091 3.42163 22.5622 3.42163 19.1851C3.42163 15.8081 6.25282 13.0612 9.74111 13.0612H13.3105V8.03608C13.3105 4.65904 16.1417 1.91217 19.63 1.91217C23.1183 1.91217 25.9495 4.65904 25.9495 8.03608V29.4536C25.9495 31.8692 27.5638 33.8324 29.5432 33.8324C30.3382 33.8324 31.1332 33.4931 31.766 32.871C32.9585 31.7076 34.5485 31.0694 36.244 31.0694C37.9394 31.0694 39.5132 31.7076 40.7057 32.8549C41.8982 34.0102 42.5634 35.5452 42.5634 37.1772M40.146 33.4123C39.1076 32.4105 37.7204 31.8531 36.2521 31.8531C34.7838 31.8531 33.3884 32.4105 32.342 33.4285C31.547 34.196 30.5573 34.6161 29.5432 34.6161C27.1176 34.6161 25.1464 32.3055 25.1464 29.4617V8.04416C25.1464 5.09531 22.6721 2.69584 19.63 2.69584C16.5879 2.69584 14.1136 5.09531 14.1136 8.04416V13.8449H9.74111C6.699 13.8449 4.22475 16.2444 4.22475 19.1851C4.22475 22.1259 6.699 24.5254 9.74111 24.5254H14.1136V29.4536C14.1136 38.187 21.0334 45.2885 29.5432 45.2885C33.5101 45.2885 37.2742 43.7535 40.1541 40.9581C41.1925 39.9483 41.7684 38.6071 41.7603 37.1772C41.7603 35.7472 41.1844 34.406 40.1379 33.4042" fill="#2587DC"/>
+<path d="M29.8599 17.7147C29.8599 14.3377 32.7073 11.5908 36.2118 11.5908C39.7163 11.5908 42.5718 14.3377 42.5718 17.7147C42.5718 21.0918 39.7163 23.8386 36.2118 23.8386C32.7073 23.8386 29.8599 21.0918 29.8599 17.7147ZM30.7035 17.7147C30.7035 20.6393 33.1778 23.0227 36.2118 23.0227C39.2458 23.0227 41.72 20.6393 41.72 17.7147C41.72 14.7901 39.2458 12.4068 36.2118 12.4068C33.1778 12.4068 30.7035 14.7901 30.7035 17.7147ZM32.0177 17.6905C32.0177 15.4284 33.8836 13.5863 36.1956 13.5863C38.5076 13.5863 40.3734 15.4203 40.3734 17.6905C40.3734 19.9607 38.5076 21.7946 36.1956 21.7946C33.8836 21.7946 32.0177 19.9607 32.0177 17.6905Z" fill="#F66320"/>
+</g>
+<defs>
+<clipPath id="clip0_1162_12395">
+<rect width="39.1418" height="44.16" fill="white" transform="translate(3.43005 1.91998)"/>
+</clipPath>
+</defs>
+</svg>
+
+<h1>Sign in to Phoenix</h1>
+<p class="sub">tiqmo design system <span class="pill">v0.0</span></p></div>
+<label for="p">Password</label>
+<div class="field"><input id="p" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" autofocus required>
+<button type="button" class="eye" id="t" aria-label="Show password" aria-pressed="false"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.2 3.1M6.6 6.6A16.6 16.6 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M2 2l20 20"/></svg></span></button></div>
+<button type="submit" class="go" id="go">Continue</button>
+<p class="err" id="e" role="alert"></p>
+</form>
+<p class="foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private to the tiqmo team</p>
+</div>
+<script src="flutter_bootstrap.js"></script>
+<script>
+(function () {
+  var KEY = 'phoenix-site-key', HOURS = 12, ITER = 600000;
+  var gate = document.getElementById('gate'), form = document.getElementById('f'),
+      input = document.getElementById('p'), eye = document.getElementById('t'),
+      go = document.getElementById('go'), err = document.getElementById('e');
+  eye.addEventListener('click', function () {
+    var show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', show);
+    eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    input.focus();
+  });
+  var blob = fetch('app.enc', { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('missing');
+    return r.arrayBuffer();
+  });
+  function b64(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))); }
+  function unb64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  async function keyFromPassword(pw, salt) {
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: ITER, hash: 'SHA-256' },
+      base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+  }
+  async function open(key) {
+    var data = new Uint8Array(await blob);
+    var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(16, 28) }, key, data.slice(28));
+    var url = URL.createObjectURL(new Blob([plain], { type: 'text/javascript' }));
+    _flutter.buildConfig.builds.forEach(function (b) { if (b.compileTarget === 'dart2js') b.mainJsPath = url; });
+    gate.hidden = true;
+    _flutter.loader.load({});
+  }
+  async function remembered() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!s || s.exp < Date.now()) { localStorage.removeItem(KEY); return false; }
+      var key = await crypto.subtle.importKey('raw', unb64(s.k), 'AES-GCM', false, ['decrypt']);
+      await open(key);
+      return true;
+    } catch (e) { localStorage.removeItem(KEY); return false; }
+  }
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    err.textContent = ''; go.disabled = true; go.textContent = 'Checking...';
+    try {
+      var data = new Uint8Array(await blob);
+      var key = await keyFromPassword(input.value, data.slice(0, 16));
+      await open(key);
+      var raw = await crypto.subtle.exportKey('raw', key);
+      localStorage.setItem(KEY, JSON.stringify({ k: b64(raw), exp: Date.now() + HOURS * 3600e3 }));
+    } catch (e) {
+      gate.hidden = false;
+      err.textContent = 'That password is not right.';
+      go.disabled = false; go.textContent = 'Continue';
+      input.select();
+    }
+  });
+  remembered();
+})();
+</script>
+</body>
+</html>
